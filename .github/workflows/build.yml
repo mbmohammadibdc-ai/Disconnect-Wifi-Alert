@@ -29,12 +29,20 @@ jobs:
         run: |
           mkdir extracted
           unzip -q DisconnectWiFiAlert-AndroidStudio.zip -d extracted
-          find extracted -name settings.gradle.kts
 
       - name: Build APK
         run: |
           cd extracted/DisconnectWiFiAlert
-          gradle assembleDebug
+          set -o pipefail
+          gradle assembleDebug --stacktrace --info 2>&1 | tee build.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build-Error-Log
+          path: extracted/DisconnectWiFiAlert/build.log
+          if-no-files-found: warn
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
