@@ -27,7 +27,7 @@ jobs:
       - name: Extract ZIP
         run: |
           mkdir extracted
-          unzip -q "DisconnectWiFiAlert-AndroidStudio (2).zip" -d extracted
+                    unzip -q "DisconnectWiFiAlert-New.zip" -d extracted
           PROJECT_FILE=$(find extracted -name settings.gradle.kts -print -quit)
           if [ -z "$PROJECT_FILE" ]; then
             echo "Project settings.gradle.kts not found"
